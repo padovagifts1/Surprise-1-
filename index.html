@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عيد ميلاد سعيد يا أحمد | مريم</title>
+  <!-- استيراد Tailwind CSS للتنسيق المتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- استيراد خطوط عربية جميلة وواضحة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* لوحة ألوان عيد ميلاد غنية وقوية: بنفسجي ليلي، فوشيا، سماوي نيون، مرجاني، وذهبي لامع */
+    :root {
+      --bg-deep: #130926;
+      --bg-mid: #240f42;
+      --neon-magenta: #ff2a85;
+      --neon-cyan: #00e5ff;
+      --neon-gold: #ffd166;
+      --neon-coral: #ff6b4a;
+      --neon-violet: #a855f7;
+      --neon-lime: #39ff14;
+      --text-bright: #ffffff;
+      --text-muted: #e2d9f3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      color: var(--text-bright);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 42, 133, 0.34), transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(0, 229, 255, 0.28), transparent 45%),
+        radial-gradient(circle at 78% 82%, rgba(255, 209, 102, 0.24), transparent 45%),
+        radial-gradient(circle at 22% 84%, rgba(168, 85, 247, 0.34), transparent 48%),
+        linear-gradient(145deg, #100621 0%, #1d0c38 48%, #120826 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-display-ar {
+      font-family: 'Amiri', serif;
+    }
+
+    /* كانفاس الألعاب النارية والمفرقعات وموجات الصدمة الاحتفالية */
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* ديكور عيد ميلاد حي ومبهج في الخلفية */
+    .party-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .bunting-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      pointer-events: none;
+      z-index: 10;
+      filter: drop-shadow(0 6px 14px rgba(255, 42, 133, 0.25));
+    }
+
+    .party-light-bulb {
+      animation: bulbPulse 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes bulbPulse {
+      0% { opacity: 0.55; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    .floating-decor {
+      position: absolute;
+      user-select: none;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+      animation: decorFloat ease-in-out infinite;
+    }
+
+    @keyframes decorFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(-4deg);
+      }
+      50% {
+        transform: translateY(-18px) rotate(4deg);
+      }
+    }
+
+    /* بطاقات إبداعية بحدود متدرجة قوية وعمق بصري */
+    .stage-card {
+      background: linear-gradient(155deg, rgba(35, 16, 68, 0.88), rgba(20, 9, 41, 0.92));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 209, 102, 0.38);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        0 0 35px rgba(255, 42, 133, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .vivid-divider {
+      height: 3px;
+      width: 110px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta), var(--neon-gold));
+      margin: 0 auto;
+      border-radius: 999px;
+      box-shadow: 0 0 14px rgba(255, 42, 133, 0.55);
+    }
+
+    .ignite-btn {
+      background: linear-gradient(135deg, #ff2a85 0%, #ff6b4a 48%, #ffd166 100%);
+      color: #140724;
+      font-weight: 800;
+      box-shadow: 0 12px 30px rgba(255, 42, 133, 0.42), 0 0 20px rgba(255, 209, 102, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .ignite-btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 16px 36px rgba(255, 42, 133, 0.58), 0 0 26px rgba(0, 229, 255, 0.3);
+      filter: brightness(1.06);
+    }
+
+    .ignite-btn:active {
+      transform: scale(0.97);
+    }
+
+    .cyan-pill-btn {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(168, 85, 247, 0.25));
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      color: #ffffff;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cyan-pill-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.32), rgba(255, 42, 133, 0.28));
+      box-shadow: 0 10px 24px rgba(0, 229, 255, 0.22);
+    }
+
+    .burst-enter {
+      animation: burstEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes burstEnter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* لهب الشموع ودخان الإطفاء */
+    .flame-group {
+      transform-origin: center bottom;
+      animation: flameDance 0.9s ease-in-out infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .flame-group.extinguished {
+      opacity: 0;
+      transform: scale(0.1) translateY(-8px);
+      animation: none;
+    }
+
+    .smoke-puff {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .smoke-puff.active {
+      opacity: 0.85;
+      animation: smokeRise 1.3s ease-out forwards;
+    }
+
+    @keyframes flameDance {
+      0% { transform: rotate(-4deg) scaleY(1); }
+      50% { transform: rotate(4deg) scaleY(1.08); }
+      100% { transform: rotate(-2deg) scaleY(0.95); }
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translateY(0) scale(0.6); }
+      100% { opacity: 0; transform: translateY(-22px) scale(1.4); }
+    }
+
+    /* فتح وطي الرسالة الرئيسية */
+    .letter-drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .letter-drawer.open {
+      max-height: 1200px;
+      opacity: 1;
+    }
+
+    /* كروت الأظرف الستة الإبداعية */
+    .gift-envelope-card {
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .gift-envelope-card:hover {
+      transform: translateY(-5px) scale(1.015);
+      border-color: var(--neon-gold);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 42, 133, 0.25);
+    }
+
+    .tease-shake {
+      animation: teaseShake 0.4s ease-in-out;
+    }
+
+    @keyframes teaseShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white">
+
+  <!-- راية زينة وأضواء عيد ميلاد غنية في الأعلى -->
+  <svg class="bunting-banner" viewBox="0 0 1400 76" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,10 Q175,44 350,12 T700,14 T1050,12 T1400,16" fill="none" stroke="#ffd166" stroke-width="2.5" />
+    <polygon points="70,18 110,18 90,56" fill="#ff2a85" />
+    <polygon points="180,24 220,24 200,62" fill="#00e5ff" />
+    <polygon points="290,15 330,15 310,52" fill="#ffd166" />
+    <polygon points="415,18 455,18 435,56" fill="#a855f7" />
+    <polygon points="535,16 575,16 555,54" fill="#ff6b4a" />
+    <polygon points="660,18 700,18 680,56" fill="#39ff14" />
+    <polygon points="790,16 830,16 810,54" fill="#ff2a85" />
+    <polygon points="915,15 955,15 935,52" fill="#00e5ff" />
+    <polygon points="1040,18 1080,18 1060,56" fill="#ffd166" />
+    <polygon points="1175,17 1215,17 1195,55" fill="#a855f7" />
+    <polygon points="1295,18 1335,18 1315,56" fill="#ff6b4a" />
+    <!-- لمبات احتفالية متوهجة -->
+    <circle class="party-light-bulb" cx="145" cy="30" r="5" fill="#ffd166" style="animation-delay:0s" />
+    <circle class="party-light-bulb" cx="255" cy="32" r="5" fill="#ff2a85" style="animation-delay:0.4s" />
+    <circle class="party-light-bulb" cx="375" cy="28" r="5" fill="#00e5ff" style="animation-delay:0.8s" />
+    <circle class="party-light-bulb" cx="495" cy="30" r="5" fill="#ffd166" style="animation-delay:0.2s" />
+    <circle class="party-light-bulb" cx="618" cy="29" r="5" fill="#39ff14" style="animation-delay:0.6s" />
+    <circle class="party-light-bulb" cx="745" cy="30" r="5" fill="#ff2a85" style="animation-delay:1s" />
+    <circle class="party-light-bulb" cx="872" cy="28" r="5" fill="#00e5ff" style="animation-delay:0.3s" />
+    <circle class="party-light-bulb" cx="998" cy="30" r="5" fill="#ffd166" style="animation-delay:0.7s" />
+    <circle class="party-light-bulb" cx="1125" cy="29" r="5" fill="#a855f7" style="animation-delay:0.5s" />
+    <circle class="party-light-bulb" cx="1255" cy="30" r="5" fill="#ff6b4a" style="animation-delay:0.9s" />
+  </svg>
+
+  <!-- ديكور عيد ميلاد حي في الخلفية -->
+  <div id="partyBackdrop" class="party-backdrop" aria-hidden="true"></div>
+
+  <!-- كانفاس الألعاب النارية المتفجرة وموجات الضوء -->
+  <canvas id="celebrationCanvas"></canvas>
+
+  <!-- الحاوية الرئيسية -->
+  <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-16 pb-14">
+
+    <!-- ==================== 1. الغلاف / شاشة القفل بديكور عيد ميلاد غني ==================== -->
+    <section id="coverLock" class="min-h-[82vh] flex items-center justify-center">
+      <div id="coverCard" class="stage-card rounded-3xl p-7 sm:p-11 w-full max-w-lg text-center burst-enter relative overflow-hidden">
+        <!-- هالة مضيئة خلف الغلاف -->
+        <div class="pointer-events-none absolute -top-20 -right-20 w-52 h-52 rounded-full bg-pink-500/20 blur-2xl"></div>
+        <div class="pointer-events-none absolute -bottom-20 -left-20 w-52 h-52 rounded-full bg-cyan-400/20 blur-2xl"></div>
+
+        <!-- شارة عيد الميلاد والإمضاء -->
+        <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-amber-200 bg-white/10 border border-amber-300/40 px-4 py-1.5 rounded-full mb-4">
+          <span>🎂</span>
+          <span>احتفال عيد ميلاد</span>
+          <span>•</span>
+          <span>مريم</span>
+        </div>
+
+        <!-- أيقونة تورتة وزينة عيد ميلاد SVG -->
+        <div class="w-24 h-20 mx-auto mb-3">
+          <svg viewBox="0 0 120 100" class="w-full h-full overflow-visible">
+            <rect x="56" y="16" width="8" height="22" rx="3" fill="#00e5ff" />
+            <path d="M60 4 C65 10, 66 15, 60 17 C54 15, 55 10, 60 4 Z" fill="#ffd166" />
+            <rect x="24" y="38" width="72" height="22" rx="9" fill="#ff2a85" />
+            <path d="M24 44 Q36 52 48 44 T72 44 T96 44 L96 49 Q84 56 72 49 T48 49 T24 49 Z" fill="#ffd166" />
+            <rect x="16" y="60" width="88" height="26" rx="10" fill="#7c3aed" stroke="#ffd166" stroke-width="2" />
+            <circle cx="34" cy="73" r="3.5" fill="#00e5ff" />
+            <circle cx="60" cy="73" r="3.5" fill="#ffd166" />
+            <circle cx="86" cy="73" r="3.5" fill="#ff6b4a" />
+            <rect x="10" y="86" width="100" height="6" rx="3" fill="#ffd166" />
+          </svg>
+        </div>
+
+        <h1 class="font-display-ar text-3xl sm:text-5xl font-bold text-white leading-tight mb-2">
+          عيد ميلاد أحمد
+        </h1>
+
+        <div class="vivid-divider my-4"></div>
+
+        <!-- التلميح المطلوب نصاً بدون أي أرقام -->
+        <div class="rounded-2xl bg-white/8 border border-pink-400/35 px-4 py-4 mb-6 space-y-1.5">
+          <p class="text-amber-300 text-base sm:text-lg font-extrabold">
+            الباسورد: اول يوم اتقابلنا فيه
+          </p>
+          <p class="text-pink-200 text-sm sm:text-base font-bold">
+            لو معرفتش هنكد عليك 🎈🎉
+          </p>
+        </div>
+
+        <div class="space-y-3.5">
+          <input
+            type="text"
+            id="passInput"
+            placeholder="اكتب الباسورد هنا..."
+            autocomplete="off"
+            aria-label="إدخال الباسورد"
+            class="w-full py-3.5 px-4 rounded-2xl bg-black/35 border-2 border-cyan-400/50 focus:border-pink-400 focus:outline-none text-center text-base sm:text-lg font-bold text-white placeholder:text-purple-200/55 transition"
+          />
+
+          <button
+            type="button"
+            id="unlockBtn"
+            class="ignite-btn w-full py-3.5 px-6 rounded-2xl text-base sm:text-lg cursor-pointer"
+          >
+            افتح المفاجأة وفجّر الألعاب النارية 🎆
+          </button>
+        </div>
+
+        <p id="coverMessage" class="mt-4 text-sm font-extrabold text-pink-300 min-h-[24px]"></p>
+      </div>
+    </section>
+
+    <!-- ==================== 2. تجربة الداخل المبهجة والقوية ==================== -->
+    <main id="birthdayStage" class="hidden space-y-8">
+
+      <!-- شريط احتفالي علوي مع زر إطلاق ألعاب نارية إضافية -->
+      <header class="stage-card rounded-3xl p-6 sm:p-9 text-center relative overflow-hidden">
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+          <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-pink-500/25 border border-pink-400/50 text-pink-200">
+            🎉 احتفال خاص
+          </span>
+          <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-cyan-400/20 border border-cyan-300/50 text-cyan-200">
+            مريم
+          </span>
+        </div>
+
+        <h1 class="font-display-ar text-4xl sm:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-pink-300 to-cyan-200 leading-tight">
+          كل سنة وأنت طيب يا أحمد
+        </h1>
+
+        <div class="vivid-divider my-4"></div>
+
+        <p class="text-purple-100/90 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+          سنة جديدة مليانة نور، ضحكات عالية، خطوات ثابتة، وفرحة تملى قلبك في كل يوم.
+        </p>
+
+        <div class="mt-5 flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            id="extraFireworksBtn"
+            class="ignite-btn px-5 py-2.5 rounded-xl text-sm cursor-pointer"
+          >
+            فجّر ألعاب نارية تاني 🎇
+          </button>
+        </div>
+      </header>
+
+      <!-- تورتة عيد ميلاد SVG تفاعلية لإطفاء الشموع -->
+      <section class="stage-card rounded-3xl p-6 sm:p-9 text-center">
+        <div class="inline-flex items-center gap-2 text-xs font-extrabold text-amber-200 bg-amber-400/15 border border-amber-300/40 px-3.5 py-1 rounded-full mb-2">
+          <span>🕯️</span>
+          <span>لحظة الأمنية</span>
+        </div>
+
+        <h2 class="font-display-ar text-2xl sm:text-4xl font-bold text-white mb-1">
+          اطفي الشموع واطلب أمنيتك
+        </h2>
+        <p id="candleFeedback" class="text-cyan-200/90 text-sm sm:text-base mb-6">
+          اضغط على أي شمعة أو اضغط "اطفي كل الشموع" لتنطلق الألعاب النارية
+        </p>
+
+        <!-- تورتة عيد ميلاد مرسومة بـ SVG مع 3 شموع قابلة للإطفاء -->
+        <div class="max-w-sm mx-auto">
+          <svg id="birthdayCakeSvg" viewBox="0 0 320 230" class="w-full h-auto overflow-visible">
+            <!-- ظل التورتة -->
+            <ellipse cx="160" cy="212" rx="126" ry="12" fill="rgba(0, 229, 255, 0.22)" />
+
+            <!-- شمعة 1 (يسار) -->
+            <g class="cake-candle cursor-pointer" data-index="0" role="button" tabindex="0" aria-label="إطفاء الشمعة الأولى">
+              <rect x="94" y="76" width="14" height="44" rx="4" fill="#ff2a85" stroke="#ffd166" stroke-width="1.5" />
+              <g class="flame-group">
+                <path d="M101 48 C110 60, 111 71, 101 75 C91 71, 92 60, 101 48 Z" fill="#ffd166" />
+                <path d="M101 56 C105 63, 105 69, 101 72 C97 69, 97 63, 101 56 Z" fill="#ffffff" />
+              </g>
+              <circle class="smoke-puff" cx="101" cy="54" r="6" fill="#e2e8f0" />
+            </g>
+
+            <!-- شمعة 2 (وسط وأعلى) -->
+            <g class="cake-candle cursor-pointer" data-index="1" role="button" tabindex="0" aria-label="إطفاء الشمعة الثانية">
+              <rect x="153" y="64" width="14" height="56" rx="4" fill="#00e5ff" stroke="#ffd166" stroke-width="1.5" />
+              <g class="flame-group">
+                <path d="M160 34 C170 47, 171 59, 160 63 C149 59, 150 47, 160 34 Z" fill="#ffd166" />
+                <path d="M160 43 C165 51, 165 57, 160 60 C155 57, 155 51, 160 43 Z" fill="#ffffff" />
+              </g>
+              <circle class="smoke-puff" cx="160" cy="42" r="7" fill="#e2e8f0" />
+            </g>
+
+            <!-- شمعة 3 (يمين) -->
+            <g class="cake-candle cursor-pointer" data-index="2" role="button" tabindex="0" aria-label="إطفاء الشمعة الثالثة">
+              <rect x="212" y="76" width="14" height="44" rx="4" fill="#a855f7" stroke="#ffd166" stroke-width="1.5" />
+              <g class="flame-group">
+                <path d="M219 48 C228 60, 229 71, 219 75 C209 71, 210 60, 219 48 Z" fill="#ffd166" />
+                <path d="M219 56 C223 63, 223 69, 219 72 C215 69, 215 63, 219 56 Z" fill="#ffffff" />
+              </g>
+              <circle class="smoke-puff" cx="219" cy="54" r="6" fill="#e2e8f0" />
+            </g>
+
+            <!-- الطبقة العلوية للتورتة -->
+            <rect x="74" y="120" width="172" height="36" rx="14" fill="url(#topCakeGrad)" stroke="#ffd166" stroke-width="2" />
+            <!-- تسييل الكريمة الذهبية والوردية -->
+            <path d="M74 128 Q92 142 110 128 T146 128 T182 128 T218 128 T246 128 L246 135 Q228 148 210 135 T174 135 T138 135 T102 135 T74 135 Z" fill="#ffd166" />
+
+            <!-- الطبقة السفلية للتورتة -->
+            <rect x="52" y="156" width="216" height="44" rx="16" fill="url(#bottomCakeGrad)" stroke="#00e5ff" stroke-width="2" />
+            <!-- حبات زينة ملونة على التورتة -->
+            <circle cx="86" cy="178" r="5" fill="#ff2a85" />
+            <circle cx="116" cy="178" r="5" fill="#ffd166" />
+            <circle cx="146" cy="178" r="5" fill="#39ff14" />
+            <circle cx="176" cy="178" r="5" fill="#ff6b4a" />
+            <circle cx="206" cy="178" r="5" fill="#00e5ff" />
+            <circle cx="236" cy="178" r="5" fill="#ffd166" />
+
+            <!-- قاعدة التقديم -->
+            <rect x="38" y="200" width="244" height="9" rx="4.5" fill="url(#plateGrad)" />
+
+            <defs>
+              <linearGradient id="topCakeGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ff2a85" />
+                <stop offset="50%" stop-color="#ec4899" />
+                <stop offset="100%" stop-color="#ff6b4a" />
+              </linearGradient>
+              <linearGradient id="bottomCakeGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#5b21b6" />
+                <stop offset="50%" stop-color="#7c3aed" />
+                <stop offset="100%" stop-color="#2563eb" />
+              </linearGradient>
+              <linearGradient id="plateGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ffd166" />
+                <stop offset="50%" stop-color="#00e5ff" />
+                <stop offset="100%" stop-color="#ff2a85" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="mt-5 flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            id="blowAllCandlesBtn"
+            class="ignite-btn px-6 py-2.5 rounded-xl text-sm cursor-pointer"
+          >
+            اطفي كل الشموع ✨
+          </button>
+          <button
+            type="button"
+            id="relightCandlesBtn"
+            class="cyan-pill-btn px-5 py-2.5 rounded-xl text-sm cursor-pointer"
+          >
+            ولّع الشموع تاني 🕯️
+          </button>
+        </div>
+      </section>
+
+      <!-- الرسالة الرئيسية لأحمد بإمضاء مريم فقط -->
+      <section class="stage-card rounded-3xl p-6 sm:p-9">
+        <button
+          type="button"
+          id="mainMessageToggle"
+          class="w-full text-right flex items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-l from-pink-500/20 via-purple-600/20 to-cyan-400/20 hover:from-pink-500/30 hover:to-cyan-400/30 border border-amber-300/40 transition cursor-pointer"
+        >
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 to-pink-500 text-slate-950 flex items-center justify-center text-2xl shrink-0 shadow-lg">
+              💌
+            </div>
+            <div>
+              <span class="text-xs font-extrabold text-amber-300 block mb-0.5">رسالة عيد الميلاد</span>
+              <h3 id="mainMessageHeading" class="font-display-ar text-xl sm:text-3xl font-bold text-white">
+                جواب خاص ليك يا أحمد
+              </h3>
+              <p class="text-xs sm:text-sm text-purple-200/80">اضغط لفتح الرسالة وقراءتها</p>
+            </div>
+          </div>
+          <span id="mainMessageArrow" class="text-amber-300 text-xl transition-transform duration-300">⌄</span>
+        </button>
+
+        <div id="mainMessageDrawer" class="letter-drawer">
+          <article class="mt-4 p-6 sm:p-8 rounded-2xl bg-black/35 border border-pink-400/30 space-y-4 leading-loose text-purple-50 text-sm sm:text-base">
+            <h4 class="font-display-ar text-2xl sm:text-3xl font-bold text-amber-300 border-b border-white/10 pb-3">
+              أحمد، في يوم ميلادك
+            </h4>
+
+            <p>
+              كل سنة وأنت طيب وبألف خير وسعادة، وأتمنى تكون سنتك الجديدة بداية لأيام حلوة ومشرقة تفرّح قلبك وتخلي الابتسامة ما تفارقش وشك.
+            </p>
+
+            <p>
+              ربنا يكتب لك التوفيق والرزق والرضا في كل خطوة بتمشيها، ويحقّق لك كل اللي بتتمناه وأحلى من اللي بتتخيله.
+            </p>
+
+            <p>
+              يوم ميلاد سعيد وعمر مليان صحة وهنا وراحة بال.
+            </p>
+
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-cyan-300">🎆 احتفال عيد ميلاد</span>
+              <span class="font-display-ar text-2xl sm:text-3xl font-bold text-amber-300">مريم</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6 أظرف تفاعلية إبداعية لأحمد بإمضاء مريم -->
+      <section class="space-y-5">
+        <div class="text-center space-y-1.5">
+          <h2 class="font-display-ar text-2xl sm:text-4xl font-bold text-white">
+            ستة أظرف مفاجآت ليك 🎁
+          </h2>
+          <p class="text-purple-200/80 text-sm">
+            افتح كل ظرف واستمتع بكلمة ودعوة خاصة ليوم ميلادك
+          </p>
+        </div>
+
+        <div id="miniEnvelopesContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <!-- يتم توليد الأظرف الستة برمجياً -->
+        </div>
+      </section>
+
+      <!-- تذييل بإمضاء مريم فقط -->
+      <footer class="text-center pt-3">
+        <div class="vivid-divider mb-4"></div>
+        <span class="font-display-ar text-2xl font-bold text-amber-300">مريم</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- نافذة فتح الظرف الصغير -->
+  <div
+    id="giftModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="stage-card rounded-3xl p-7 sm:p-8 max-w-md w-full text-center burst-enter">
+      <span id="modalTag" class="inline-block text-xs font-extrabold text-amber-200 bg-white/10 border border-amber-300/40 px-3.5 py-1 rounded-full mb-3">
+        مريم
+      </span>
+      <div id="modalEmoji" class="text-4xl mb-3">🎁</div>
+      <h3 id="modalTitle" class="font-display-ar text-2xl sm:text-3xl font-bold text-white mb-3">
+        عنوان الظرف
+      </h3>
+      <p id="modalText" class="text-purple-100 text-sm sm:text-base leading-relaxed mb-6">
+        محتوى الظرف
+      </p>
+      <button
+        type="button"
+        id="closeGiftModalBtn"
+        class="ignite-btn w-full py-3 rounded-2xl text-sm sm:text-base cursor-pointer"
+      >
+        قفل الظرف ✨
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // الباسورد السري للفتح محفوظ في الكود فقط ولا يُعرض في أي نص ظاهر
+    const SECRET_PASSCODE = "2026";
+
+    // ==================== 1. بيانات الأظرف الستة الإبداعية (بإمضاء مريم فقط) ====================
+    const giftNotes = [
+      {
+        orderLabel: "الظرف الأول",
+        tag: "بهجة وفرحة",
+        emoji: "🎈",
+        gradient: "from-pink-600/45 via-rose-500/30 to-purple-900/60",
+        title: "ظرف الفرحة العالية",
+        note: "يا رب أيامك الجاية تكون مليانة فرحة حقيقية وضحكات ترد الروح وتنوّر يومك. — مريم"
+      },
+      {
+        orderLabel: "الظرف الثاني",
+        tag: "توفيق ونجاح",
+        emoji: "🚀",
+        gradient: "from-cyan-500/35 via-blue-600/30 to-indigo-950/65",
+        title: "ظرف الانطلاقة",
+        note: "ربنا يفتح لك أبواب التوفيق والخير في كل خطوة، ويجعل كل تعبك فرحة ونجاح تشوفه بعينك. — مريم"
+      },
+      {
+        orderLabel: "الظرف الثالث",
+        tag: "راحة وطمأنينة",
+        emoji: "✨",
+        gradient: "from-amber-500/35 via-orange-500/25 to-purple-950/65",
+        title: "ظرف راحة البال",
+        note: "أتمنى لك سكينة وراحة بال واطمئنان يرافقوك في كل لحظة ويبعد عنك أي تعب أو هم. — مريم"
+      },
+      {
+        orderLabel: "الظرف الرابع",
+        tag: "مفاجآت حلوة",
+        emoji: "🎁",
+        gradient: "from-purple-600/45 via-fuchsia-500/30 to-slate-950/65",
+        title: "ظرف المفاجآت الحلوة",
+        note: "عسى سنتك الجديدة تخبّي لك أخبار حلوة ومواقف جميلة تفتكرها وتبتسم لها من قلبك. — مريم"
+      },
+      {
+        orderLabel: "الظرف الخامس",
+        tag: "صحة وعافية",
+        emoji: "🌟",
+        gradient: "from-emerald-500/35 via-teal-500/25 to-indigo-950/65",
+        title: "ظرف الصحة والهنا",
+        note: "كل عام وأنت في صحة وعافية وخير دايم، وعمر طويل مليان بركة وسعادة. — مريم"
+      },
+      {
+        orderLabel: "الظرف السادس",
+        tag: "ليلة عيد الميلاد",
+        emoji: "🎆",
+        gradient: "from-pink-500/40 via-amber-400/25 to-cyan-500/30",
+        title: "ظرف الاحتفال الكبير",
+        note: "عيد ميلاد سعيد يا أحمد، ويا رب تكون دي بداية سنة أجمل وأقوى وأبهج من كل اللي فات. — مريم"
+      }
+    ];
+
+    // ==================== 2. ديكور عيد ميلاد حي في الخلفية ====================
+    const partyBackdrop = document.getElementById("partyBackdrop");
+    const decorIcons = ["🎈", "🎉", "🎂", "🎁", "🎊", "🎇", "🪩", "🧁"];
+
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement("span");
+      el.className = "floating-decor";
+      el.textContent = decorIcons[i % decorIcons.length];
+      el.style.left = `${(i * 5.7 + 2) % 93}%`;
+      el.style.top = `${(i * 11.3 + 8) % 85}%`;
+      el.style.fontSize = `${22 + (i % 4) * 6}px`;
+      el.style.opacity = i % 2 === 0 ? "0.34" : "0.24";
+      el.style.animationDuration = `${6 + (i % 4) * 2}s`;
+      el.style.animationDelay = `${-(i % 5) * 1.2}s`;
+      partyBackdrop.appendChild(el);
+    }
+
+    // ==================== 3. محرك الألعاب النارية المتفجرة وموجات الصدمة ====================
+    const canvas = document.getElementById("celebrationCanvas");
+    const ctx = canvas.getContext("2d");
+    let sparks = [];
+    let rockets = [];
+    let shockwaves = [];
+
+    function fitCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", fitCanvas);
+    fitCanvas();
+
+    const vividPalette = [
+      "#ff2a85",
+      "#00e5ff",
+      "#ffd166",
+      "#ff6b4a",
+      "#a855f7",
+      "#39ff14",
+      "#ffffff"
+    ];
+
+    class ShockwaveRing {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.radius = 8;
+        this.maxRadius = Math.max(canvas.width, canvas.height) * 0.22;
+        this.alpha = 0.85;
+      }
+
+      update() {
+        this.radius += 7.5;
+        this.alpha *= 0.94;
+      }
+
+      draw() {
+        if (this.alpha <= 0.02) return;
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    class FireworkSpark {
+      constructor(x, y, color, power = 1) {
+        this.x = x;
+        this.y = y;
+        this.prevX = x;
+        this.prevY = y;
+        this.color = color;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = (Math.random() * 6.5 + 2.2) * power;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.gravity = 0.085;
+        this.drag = 0.965;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.015 + 0.01;
+        this.size = Math.random() * 3.2 + 1.6;
+      }
+
+      update() {
+        this.prevX = this.x;
+        this.prevY = this.y;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vx *= this.drag;
+        this.vy = this.vy * this.drag + this.gravity;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        if (this.alpha <= 0) return;
+        ctx.save();
+        ctx.globalAlpha = Math.max(this.alpha, 0);
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = this.size;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(this.prevX, this.prevY);
+        ctx.lineTo(this.x, this.y);
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size * 0.55, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    class SkyRocket {
+      constructor(startX = null, targetY = null, color = null) {
+        this.x = startX !== null ? startX : Math.random() * canvas.width * 0.76 + canvas.width * 0.12;
+        this.y = canvas.height + 10;
+        this.targetY = targetY !== null ? targetY : Math.random() * (canvas.height * 0.36) + canvas.height * 0.12;
+        this.vy = -(Math.random() * 4.5 + 8.5);
+        this.vx = (Math.random() - 0.5) * 1.6;
+        this.color = color || vividPalette[Math.floor(Math.random() * vividPalette.length)];
+        this.exploded = false;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy *= 0.985;
+        if ((this.y <= this.targetY || this.vy >= -1.2) && !this.exploded) {
+          this.exploded = true;
+          explodeAt(this.x, this.y, this.color, 65, 1.25, true);
+        }
+      }
+
+      draw() {
+        if (this.exploded) return;
+        ctx.save();
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y);
+        ctx.lineTo(this.x - this.vx * 2.5, this.y - this.vy * 2.5);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function explodeAt(x, y, primaryColor = null, count = 70, power = 1.2, withRing = true) {
+      const mainCol = primaryColor || vividPalette[Math.floor(Math.random() * vividPalette.length)];
+      if (withRing) {
+        shockwaves.push(new ShockwaveRing(x, y, mainCol));
+      }
+      for (let i = 0; i < count; i++) {
+        const col = i % 3 === 0
+          ? vividPalette[Math.floor(Math.random() * vividPalette.length)]
+          : mainCol;
+        sparks.push(new FireworkSpark(x, y, col, power));
+      }
+    }
+
+    // انفجار ألعاب نارية فوري وضخم في كامل الشاشة عند فتح الباسورد
+    function launchGrandUnlockFireworks() {
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // انفجارات مباشرة أمام العين
+      explodeAt(w * 0.5, h * 0.34, "#ff2a85", 95, 1.45, true);
+      explodeAt(w * 0.25, h * 0.28, "#00e5ff", 80, 1.35, true);
+      explodeAt(w * 0.75, h * 0.28, "#ffd166", 80, 1.35, true);
+
+      // دفعات متتالية من الصواريخ والانفجارات خلال الثانية الأولى
+      const waveOffsets = [180, 380, 620, 900];
+      waveOffsets.forEach((delay, idx) => {
+        setTimeout(() => {
+          rockets.push(new SkyRocket(w * (0.2 + idx * 0.18), h * 0.24, vividPalette[idx % vividPalette.length]));
+          explodeAt(
+            w * (0.3 + Math.random() * 0.4),
+            h * (0.2 + Math.random() * 0.25),
+            vividPalette[(idx + 2) % vividPalette.length],
+            75,
+            1.35,
+            true
+          );
+        }, delay);
+      });
+    }
+
+    let ambientTimer = 0;
+    function renderFireworksLoop(timestamp) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // إطلاق ألعاب نارية احتفالية تلقائية خفيفة كل فترة داخل الصفحة
+      if (!coverLock.classList.contains("hidden")) {
+        if (timestamp - ambientTimer > 1900 && rockets.length < 2) {
+          rockets.push(new SkyRocket());
+          ambientTimer = timestamp;
+        }
+      } else {
+        if (timestamp - ambientTimer > 1350 && rockets.length < 4) {
+          rockets.push(new SkyRocket());
+          ambientTimer = timestamp;
+        }
+      }
+
+      shockwaves = shockwaves.filter((ring) => ring.alpha > 0.02);
+      shockwaves.forEach((ring) => {
+        ring.update();
+        ring.draw();
+      });
+
+      rockets = rockets.filter((r) => !r.exploded);
+      rockets.forEach((r) => {
+        r.update();
+        r.draw();
+      });
+
+      sparks = sparks.filter((s) => s.alpha > 0);
+      sparks.forEach((s) => {
+        s.update();
+        s.draw();
+      });
+
+      requestAnimationFrame(renderFireworksLoop);
+    }
+
+    window.onload = function () {
+      explodeAt(canvas.width * 0.5, canvas.height * 0.26, "#ffd166", 45, 1.05, true);
+      requestAnimationFrame(renderFireworksLoop);
+    };
+
+    // السماح بإطلاق مفرقعات عند الضغط في أي مكان على الشاشة
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("button") || e.target.closest("input")) return;
+      explodeAt(e.clientX, e.clientY, null, 45, 1.05, true);
+    });
+
+    // ==================== 4. منطق الغلاف والباسورد السري ====================
+    const coverLock = document.getElementById("coverLock");
+    const coverCard = document.getElementById("coverCard");
+    const passInput = document.getElementById("passInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const coverMessage = document.getElementById("coverMessage");
+    const birthdayStage = document.getElementById("birthdayStage");
+
+    function attemptUnlockGift() {
+      const typedValue = passInput.value.trim();
+
+      if (typedValue === SECRET_PASSCODE) {
+        coverMessage.textContent = "";
+        coverLock.classList.add("hidden");
+        birthdayStage.classList.remove("hidden");
+        birthdayStage.classList.add("burst-enter");
+        launchGrandUnlockFireworks();
+      } else {
+        coverMessage.textContent = "مش صح.. لو معرفتش هنكد عليك 😜 جرّب تاني";
+        coverCard.classList.remove("tease-shake");
+        void coverCard.offsetWidth;
+        coverCard.classList.add("tease-shake");
+        explodeAt(window.innerWidth * 0.5, window.innerHeight * 0.45, "#ff2a85", 24, 0.7, false);
+        passInput.focus();
+      }
+    }
+
+    unlockBtn.addEventListener("click", attemptUnlockGift);
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        attemptUnlockGift();
+      }
+    });
+
+    // ==================== 5. إطفاء الشموع التفاعلية على تورتة SVG ====================
+    const cakeCandles = Array.from(document.querySelectorAll(".cake-candle"));
+    const flamesList = Array.from(document.querySelectorAll(".flame-group"));
+    const smokesList = Array.from(document.querySelectorAll(".smoke-puff"));
+    const blowAllCandlesBtn = document.getElementById("blowAllCandlesBtn");
+    const relightCandlesBtn = document.getElementById("relightCandlesBtn");
+    const candleFeedback = document.getElementById("candleFeedback");
+
+    function triggerSmoke(smokeEl) {
+      smokeEl.classList.remove("active");
+      void smokeEl.offsetWidth;
+      smokeEl.classList.add("active");
+    }
+
+    function refreshCandleMessage() {
+      const outCount = flamesList.filter((f) => f.classList.contains("extinguished")).length;
+      if (outCount === flamesList.length) {
+        candleFeedback.textContent = "طفيت كل الشموع بنجاح 🎆 يا رب تتحقق كل أمانيك يا أحمد!";
+      } else if (outCount > 0) {
+        candleFeedback.textContent = "ممتاز.. كمّل باقي الشموع عشان تكتمل الأمنية!";
+      } else {
+        candleFeedback.textContent = "اضغط على أي شمعة أو اضغط 'اطفي كل الشموع' لتنطلق الألعاب النارية";
+      }
+    }
+
+    cakeCandles.forEach((candleEl, index) => {
+      candleEl.addEventListener("click", () => {
+        const flame = flamesList[index];
+        const smoke = smokesList[index];
+        const wasLit = !flame.classList.contains("extinguished");
+
+        flame.classList.toggle("extinguished");
+        refreshCandleMessage();
+
+        if (wasLit) {
+          triggerSmoke(smoke);
+          const rect = candleEl.getBoundingClientRect();
+          explodeAt(rect.left + rect.width / 2, rect.top + 10, "#ffd166", 36, 1.0, true);
+        }
+      });
+    });
+
+    blowAllCandlesBtn.addEventListener("click", () => {
+      flamesList.forEach((flame, idx) => {
+        if (!flame.classList.contains("extinguished")) {
+          flame.classList.add("extinguished");
+          triggerSmoke(smokesList[idx]);
+        }
+      });
+      refreshCandleMessage();
+      launchGrandUnlockFireworks();
+    });
+
+    relightCandlesBtn.addEventListener("click", () => {
+      flamesList.forEach((flame, idx) => {
+        flame.classList.remove("extinguished");
+        smokesList[idx].classList.remove("active");
+      });
+      refreshCandleMessage();
+    });
+
+    document.getElementById("extraFireworksBtn").addEventListener("click", () => {
+      launchGrandUnlockFireworks();
+    });
+
+    // ==================== 6. فتح وطي الرسالة الرئيسية ====================
+    const mainMessageToggle = document.getElementById("mainMessageToggle");
+    const mainMessageDrawer = document.getElementById("mainMessageDrawer");
+    const mainMessageHeading = document.getElementById("mainMessageHeading");
+    const mainMessageArrow = document.getElementById("mainMessageArrow");
+
+    mainMessageToggle.addEventListener("click", () => {
+      const isOpen = mainMessageDrawer.classList.toggle("open");
+      mainMessageHeading.textContent = isOpen ? "جواب خاص ليك يا أحمد (إغلاق)" : "جواب خاص ليك يا أحمد";
+      mainMessageArrow.style.transform = isOpen ? "rotate(180deg)" : "rotate(0deg)";
+      if (isOpen) {
+        explodeAt(window.innerWidth * 0.5, window.innerHeight * 0.35, "#00e5ff", 50, 1.15, true);
+      }
+    });
+
+    // ==================== 7. الأظرف الستة الإبداعية والنافذة المنبثقة ====================
+    const miniEnvelopesContainer = document.getElementById("miniEnvelopesContainer");
+    const giftModal = document.getElementById("giftModal");
+    const modalTag = document.getElementById("modalTag");
+    const modalEmoji = document.getElementById("modalEmoji");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const closeGiftModalBtn = document.getElementById("closeGiftModalBtn");
+
+    giftNotes.forEach((item) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `gift-envelope-card bg-gradient-to-br ${item.gradient} rounded-2xl p-5 text-center flex flex-col items-center justify-center cursor-pointer`;
+
+      card.innerHTML = `
+        <span class="text-3xl mb-2">${item.emoji}</span>
+        <span class="font-display-ar text-xl sm:text-2xl font-bold text-white mb-1">${item.title}</span>
+        <span class="text-xs font-bold px-3 py-0.5 rounded-full bg-black/35 text-amber-200 border border-white/15">
+          ${item.orderLabel} • ${item.tag}
+        </span>
+      `;
+
+      card.addEventListener("click", (e) => {
+        e.stopPropagation();
+        modalTag.textContent = `مريم • ${item.orderLabel}`;
+        modalEmoji.textContent = item.emoji;
+        modalTitle.textContent = item.title;
+        modalText.textContent = item.note;
+        giftModal.classList.remove("hidden");
+        giftModal.classList.add("flex");
+        explodeAt(e.clientX || window.innerWidth * 0.5, e.clientY || window.innerHeight * 0.35, null, 55, 1.15, true);
+      });
+
+      miniEnvelopesContainer.appendChild(card);
+    });
+
+    function closeModal() {
+      giftModal.classList.add("hidden");
+      giftModal.classList.remove("flex");
+    }
+
+    closeGiftModalBtn.addEventListener("click", closeModal);
+    giftModal.addEventListener("click", (e) => {
+      if (e.target === giftModal) closeModal();
+    });
+  </script>
+</body>
+</html>
